@@ -35,6 +35,7 @@ const MAX_PENDING = 50;
 const MAX_BODY = 4096;
 const PAGE_FILES = new Map<string, [file: string, type: string]>([
   ['/', ['index.html', 'text/html; charset=utf-8']],
+  ['/guide/', ['guide/index.html', 'text/html; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
   ['/nav.js', ['nav.js', 'text/javascript; charset=utf-8']],
   [

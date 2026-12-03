@@ -145,13 +145,21 @@ const send = { reference: 'demo-001', destination: payee, amount: '0.10' };
 test('only the allowlisted application assets are served, under a strict policy', async () => {
   const web = await harness();
   try {
-    for (const path of ['/', '/app.js', '/styles.css', '/assets/approval-gates.png']) {
+    for (const path of ['/', '/guide/', '/app.js', '/styles.css', '/assets/approval-gates.png']) {
       const reply = await web.call('GET', path);
       assert.equal(reply.status, 200, path);
       assert.match(String(reply.headers['content-security-policy']), /default-src 'none'/);
       assert.equal(reply.headers['access-control-allow-origin'], undefined);
     }
     assert.match((await web.call('GET', '/')).text, /Stablecoin Ops Desk/);
+    const guide = (await web.call('GET', '/guide/')).text;
+    assert.match(guide, /Build the future/);
+    assert.match(guide, /Agentic payments/);
+    assert.match(guide, /Commercial or deployment potential/);
+    assert.match(guide, /500 USDC/);
+    for (const path of ['/', '/examples/approval-workspace/']) {
+      assert.match((await web.call('GET', path)).text, /href="\/guide\/"/);
+    }
     for (const path of [
       '/.env',
       '/../.env',

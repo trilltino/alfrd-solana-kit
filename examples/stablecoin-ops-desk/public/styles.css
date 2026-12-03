@@ -738,3 +738,114 @@ td a,
     transition-duration: 0.01ms !important;
   }
 }
+
+.event-guide {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-bottom: 72px;
+}
+.event-hero {
+  padding: clamp(56px, 9vw, 118px) 0 60px;
+}
+.event-hero h1 {
+  margin: 0;
+  font: 400 clamp(3.2rem, 8vw, 8rem)/0.92 var(--serif);
+  letter-spacing: -0.055em;
+}
+.event-hero h1 em {
+  color: var(--cobalt);
+  font-weight: 400;
+}
+.event-hero .lede {
+  max-width: 48rem;
+}
+.event-facts,
+.event-prizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 850px;
+  padding: 20px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--stone);
+}
+.event-guide dt {
+  color: var(--muted);
+}
+.event-facts dd,
+.event-prizes dd {
+  font: 400 1.4rem/1.2 var(--serif);
+}
+.event-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(28px, 6vw, 90px);
+  padding: 48px 0;
+  border-top: 1px solid var(--ink);
+}
+.event-section h2 {
+  font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+}
+.event-copy,
+.event-tracks {
+  max-width: 760px;
+  min-width: 0;
+}
+.event-copy > :first-child {
+  margin-top: 0;
+}
+.event-copy a,
+.event-tracks a {
+  color: var(--cobalt);
+  overflow-wrap: anywhere;
+}
+.event-copy li {
+  margin-bottom: 12px;
+}
+.event-tracks article {
+  padding: 0 0 30px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--stone);
+}
+.event-tracks article:last-child {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.event-tracks h3 {
+  margin: 0;
+  font: 400 2rem/1.1 var(--serif);
+}
+.event-guide pre {
+  padding: 16px;
+  overflow-x: auto;
+  background: var(--paper);
+  border: 1px solid var(--stone);
+  font: 0.8rem/1.5 var(--mono);
+}
+.event-copy code {
+  overflow-wrap: anywhere;
+}
+.event-criteria {
+  margin: 0;
+}
+.event-criteria div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--stone);
+}
+.event-criteria dt {
+  color: var(--ink);
+  font: 700 0.94rem var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+@media (max-width: 900px) {
+  .event-section {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .event-facts,
+  .event-prizes {
+    grid-template-columns: 1fr;
+  }
+}

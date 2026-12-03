@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Alfrd fintech hackathon: Payments and Money Movement powered by Solana. Build the future of stablecoins."
+    />
+    <title>Hackathon Guide · Alfrd Solana Kit</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/guide/" aria-current="page">Guide</a>
+        <div class="examples-menu">
+          <button
+            class="examples-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="examples-panel"
+          >
+            <span>Examples</span><span class="menu-mark" aria-hidden="true">+</span>
+          </button>
+          <div class="examples-panel" id="examples-panel" hidden>
+            <a class="workspace-link" href="/examples/approval-workspace/"
+              ><strong>Approval workspace</strong
+              ><small>Configure, review and explicitly approve a payment.</small></a
+            >
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="event-guide" id="top">
+      <section class="event-hero" aria-labelledby="event-heading">
+        <p class="guide-kicker">Alfrd fintech hackathon · Westminster · 5 December 2026</p>
+        <h1 id="event-heading">Build the future<br />of <em>stablecoins.</em></h1>
+        <p class="lede">
+          Payments &amp; Money Movement (powered by Solana). Build a financial product that makes
+          stablecoins practical money for businesses, consumers or software agents.
+        </p>
+        <dl class="event-facts">
+          <div><dt>Track briefing</dt><dd>09:50</dd></div>
+          <div><dt>Build window</dt><dd>10:30–16:00 · 5.5 hours</dd></div>
+          <div><dt>Prize pool</dt><dd>1,000 USDC</dd></div>
+        </dl>
+        <a class="text-link" href="https://github.com/trilltino/alfrd-solana-kit#start-here"
+          >Get the starter kit <span aria-hidden="true">↗</span></a
+        >
+      </section>
+
+      <section class="event-section" aria-labelledby="problem-heading">
+        <div>
+          <p class="guide-kicker">The challenge</p>
+          <h2 id="problem-heading">Make money movement better.</h2>
+        </div>
+        <div class="event-copy">
+          <p>
+            Moving money can still be slow, expensive and opaque. International transfers and card
+            settlements may take days, with fees that vary by provider and payment corridor.
+            Stablecoin transfers on Solana offer fast confirmation, low network fees and
+            independently inspectable transactions.
+          </p>
+          <p>
+            What financial product becomes more useful when money can move this way? Research a real
+            problem, identify who needs a solution and build a working prototype. The track adapts
+            Solana's <a href="https://solana.com/request-for-startups">Build the future of stablecoins</a>
+            request into a one-day challenge. See
+            <a href="https://payments.org/">payments.org</a> for payment comparisons and ecosystem
+            data. Network fees and confirmation times are not the same as total payment costs or
+            final settlement.
+          </p>
+        </div>
+      </section>
+
+      <section class="event-section" aria-labelledby="build-heading">
+        <div>
+          <p class="guide-kicker">Choose a direction</p>
+          <h2 id="build-heading">Three ways to build.</h2>
+          <p>Choose one of these ideas, or propose your own stablecoin-powered financial product.</p>
+        </div>
+        <div class="event-tracks">
+          <article id="payouts">
+            <p class="guide-kicker">01 · Distribute money</p>
+            <h3>Payouts</h3>
+            <p>
+              Split funds across recipients: contractor payroll, royalties, marketplace revenue
+              splits or group expenses. Decide who should receive what, then use the Solana
+              Developer Platform (SDP) to provision wallets and execute payouts.
+            </p>
+            <p>
+              <strong>Try:</strong> register recipients, edit
+              <code>tools/cli/payout.example.json</code> in a local copy, then preview a batch.
+            </p>
+            <pre><code>npm run payouts -- run payout.local.json</code></pre>
+            <p>
+              Review the estimate before adding <code>--execute</code>. Batches may span multiple
+              transactions; inspect individual outcomes.
+            </p>
+            <a href="https://platform-devnet.solana.com/docs">SDP documentation</a>
+          </article>
+          <article id="invoices">
+            <p class="guide-kicker">02 · Collect money</p>
+            <h3>Programmable invoices &amp; subscriptions</h3>
+            <p>
+              Build payment links, invoice approval workflows, memberships or recurring billing.
+              Use SDP payment requests and Solana Pay references to track customer-authorised
+              payments; use SDP recurring payments for authorised outgoing schedules.
+            </p>
+            <p><strong>Try:</strong> preview a payment request with a future expiry.</p>
+            <pre><code>npm run invoice -- create inv-001 0.10 2027-01-31T18:00:00Z</code></pre>
+            <p>
+              Add <code>--execute</code> after review. The payer must approve the payment.
+              For subscriptions, follow the README's create, activate, collect and cancel workflow.
+              Payment Channels are an optional extension for metered payments, not a requirement.
+            </p>
+            <a href="https://solana.com/developers/docs/payments">Solana payments documentation</a>
+          </article>
+          <article id="agentic-payments">
+            <p class="guide-kicker">03 · Software pays</p>
+            <h3>Agentic payments</h3>
+            <p>
+              Give software an explicit spending limit and let it request paid services when needed.
+              Explore financial research, pay-per-use data or automated procurement with
+              <a href="https://pay.sh/">pay.sh</a> and <a href="https://docs.x402.org/">x402</a>.
+              Compatible services can accept wallet payments without a separate merchant API key.
+            </p>
+            <p>
+              <strong>Try:</strong> install the
+              <a href="https://pay.sh/docs/toolchain/install">official pay CLI</a>
+              and use the kit's interactive launcher (pay 0.17.0).
+            </p>
+            <pre><code>pay --version
+npm run agentic</code></pre>
+            <p>
+              This starts a payment-enabled Codex session in a separate funded Surfpool sandbox.
+              Review and approve each charge. Your team defines the spending policy; the launcher
+              does not enforce an aggregate budget. Sandbox receipts are not public devnet
+              transactions: ask a judge how to demonstrate the required settlement evidence.
+            </p>
+            <a href="https://solana.ai/">Solana AI resources</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="event-section" aria-labelledby="start-heading">
+        <div>
+          <p class="guide-kicker">Getting started</p>
+          <h2 id="start-heading">From idea to demo.</h2>
+        </div>
+        <div class="event-copy">
+          <p>
+            No prior Solana experience is needed. AI-assisted development is encouraged. Use the
+            starter for payment infrastructure and spend your build time on the financial problem,
+            research, business rules and user experience.
+          </p>
+          <ol>
+            <li>
+              Clone the <a href="https://github.com/trilltino/alfrd-solana-kit">starter repository</a>,
+              install Node.js 22.18+ and run <code>npm ci</code> and <code>npm test</code>.
+            </li>
+            <li>
+              For payouts and invoices, follow the
+              <a href="https://github.com/trilltino/alfrd-solana-kit#start-here">README setup guide</a>
+              for an SDP devnet account, wallet, scoped API key and test USDC.
+              For agentic payments, follow the separate pay.sh setup instead.
+            </li>
+            <li>
+              Run the relevant example and develop your own product. The
+              <a href="/examples/approval-workspace/">approval workspace</a> demonstrates reviewing,
+              approving and tracking an SDP transfer.
+            </li>
+            <li>
+              Use test funds only, keep keys out of Git, browsers and AI prompts, and check payment
+              outcomes before retrying.
+            </li>
+          </ol>
+          <p>
+            Cap and Tino will be available throughout the day to help you get unstuck.
+            The repository README documents live-validation limitations and troubleshooting.
+          </p>
+        </div>
+      </section>
+
+      <section class="event-section" aria-labelledby="submission-heading">
+        <div>
+          <p class="guide-kicker">Submission</p>
+          <h2 id="submission-heading">What done looks like.</h2>
+        </div>
+        <div class="event-copy">
+          <ul>
+            <li>A working financial product demo on devnet.</li>
+            <li>A repository with a README and reproducible setup instructions.</li>
+            <li>A transaction anyone can independently inspect on a Solana explorer.</li>
+          </ul>
+          <p>
+            Explain the problem, your users, your use of Solana payment APIs and why the product
+            could succeed. Show what you built beyond the starter code.
+          </p>
+        </div>
+      </section>
+
+      <section class="event-section" aria-labelledby="judging-heading">
+        <div>
+          <p class="guide-kicker">Judges · Cap &amp; Tino</p>
+          <h2 id="judging-heading">How you will be judged.</h2>
+        </div>
+        <div class="event-copy">
+          <dl class="event-criteria">
+            <div>
+              <dt>Real-world importance</dt>
+              <dd>Solves a problem people actually have, with meaningful impact.</dd>
+            </div>
+            <div>
+              <dt>Quality of prototype</dt>
+              <dd>Works end to end; the demo holds up under scrutiny.</dd>
+            </div>
+            <div>
+              <dt>Originality</dt>
+              <dd>A fresh idea or a novel take on an existing one.</dd>
+            </div>
+            <div>
+              <dt>Technical and research depth</dt>
+              <dd>Rigour of the engineering and the thinking behind it.</dd>
+            </div>
+            <div>
+              <dt>Commercial or deployment potential</dt>
+              <dd>Credible path to users, revenue or live deployment.</dd>
+            </div>
+          </dl>
+          <dl class="event-prizes">
+            <div><dt>1st place</dt><dd>500 USDC</dd></div>
+            <div><dt>2nd place</dt><dd>300 USDC</dd></div>
+            <div><dt>3rd place</dt><dd>200 USDC</dd></div>
+          </dl>
+          <p>Prizes distributed via Superteam Earn.</p>
+        </div>
+      </section>
+
+      <section class="event-section" aria-labelledby="resources-heading">
+        <div>
+          <p class="guide-kicker">Resources</p>
+          <h2 id="resources-heading">Keep building.</h2>
+        </div>
+        <div class="event-copy">
+          <ul>
+            <li><a href="https://payments.org/">payments.org</a> — payment solutions and quickstarts.</li>
+            <li><a href="https://solana.ai/">Solana AI</a> — agent payments infrastructure.</li>
+            <li><a href="https://platform-devnet.solana.com/docs">SDP devnet</a> — wallet and payment APIs.</li>
+            <li><a href="https://solana.com/skills">Solana Skills</a> — AI-assisted development.</li>
+            <li><a href="https://solana.com/request-for-startups">Request for Startups</a> — the wider challenge.</li>
+          </ul>
+          <p>
+            Want to continue after Alfrd? Explore the Solana Builder Program through the Request
+            for Startups page for grant and credit opportunities.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/nav.js"></script>
+  </body>
+</html>

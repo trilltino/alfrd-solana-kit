@@ -137,7 +137,7 @@ The launcher deliberately inherits the terminal instead of piping pay's output i
 
 ## Stablecoin Ops Desk example
 
-`npm run web` starts the **Stablecoin Ops Desk** at http://localhost:8787 (set `WEB_PORT` to change it). It shows your wallet and walks a payment through check, approval and confirmation. The server listens on your own computer only, keeps the API key out of the browser and sends nothing until you press **Approve and send**. Each payment is recorded in the ignored `runs` folder first, so a restart repeats the same payment and never creates a new one.
+`npm run web` starts the **Stablecoin Ops Desk** at http://localhost:8787 (set `WEB_PORT` to change it). Open `/guide/` for the standalone hackathon brief, build directions, judging criteria and resources. The approval workspace shows your wallet and walks a payment through check, approval and confirmation. The server listens on your own computer only, keeps the API key out of the browser and sends nothing until you press **Approve and send**. Each payment is recorded in the ignored `runs` folder first, so a restart repeats the same payment and never creates a new one.
 
 The separate `templates/stablecoin-frontend/` folder is a no-network, copyable UI starter with example buttons and operational states. To build on the complete Ops Desk example, put your own rules in `examples/stablecoin-ops-desk/policy.ts`: the server calls it when a payment is checked and again when it is approved. Add payouts, invoices or subscriptions by following the same pattern in `examples/stablecoin-ops-desk/handler.ts`.
 
